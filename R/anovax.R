@@ -200,6 +200,7 @@ comodex.default <- function(fit1, fit0, test="x2", control=list(), details=0, ..
 ## ' @rdname any_modcomp
 
 pb_modcomp <- function(fit1, fit0, control=list()){
+    if (is.null(control$nsim)) control$nsim <- 1000
     out <- PBmodcomp(fit1, fit0, nsim=control$nsim, cl=control$cl)
     ## return(out)
     out2 <- handle_old_output(out)
